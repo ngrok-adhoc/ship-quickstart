@@ -2,7 +2,7 @@
 const http = require("node:http");
 
 // Change this line, push, and reload the page to see a new release.
-const headline = "It shipped.";
+const headline = "You just shipped the thing.";
 
 const env = process.env;
 const port = Number(env.PORT) || 8080;
@@ -151,7 +151,7 @@ const styles = `
 
 	.badge { display: inline-block; margin-bottom: 1rem; padding: 0.125rem 0.5rem; border-radius: 0.375rem; background: var(--live-bg); color: var(--live); font-size: 0.75rem; line-height: 1.25rem; }
 	h1 { margin: 0; font-size: 2rem; line-height: 1.12; font-weight: 500; letter-spacing: -0.8px; overflow-wrap: break-word; }
-	h1 span { display: block; color: var(--strong); }
+	h1 span { display: block; color: var(--strong); text-wrap: balance; }
 	h1 .status { color: var(--muted); font-weight: 400; }
 	@media (min-width: 40rem) { main { padding-top: 3rem; } h1 { font-size: 2.75rem; letter-spacing: -1.2px; } }
 	.lead { margin-top: 1rem; }
@@ -215,7 +215,7 @@ const script = `
 		try {
 			await navigator.clipboard.writeText(prompt.textContent);
 			button.dataset.copied = "";
-			label.textContent = "Copied. Paste it into your coding agent.";
+			label.textContent = "Copied. Go hand it to your agent.";
 		} catch {
 			// The clipboard is blocked: select the prompt so it can be copied by hand.
 			getSelection().selectAllChildren(prompt);
@@ -235,10 +235,10 @@ const badge = [appName, environment].filter(Boolean).join(" / ");
 
 const shipped = `${badge ? `<p class="badge">${escapeHtml(badge)}</p>` : ""}
 <h1><span>${escapeHtml(headline)}</span><span class="status">${release ? `Release #${escapeHtml(release)} is live.` : "It's live."}</span></h1>
-<p class="lead">ngrok Ship built this app from your repository, started it on your compute pool, and put it behind this URL.</p>
-<h2 id="deploy">This deploy</h2>
+<p class="lead">ngrok Ship built this app from your repository, started it on your compute pool, and put it behind this URL. You get to take the credit.</p>
+<h2 id="deploy">The receipts</h2>
 <table aria-labelledby="deploy">${deploy.map(row).join("")}</table>
-<h2>Try next</h2>
+<h2>Now poke at it</h2>
 <div class="spotlight">
 <section class="card" aria-labelledby="prompt-label">
 <p class="card-label" id="prompt-label">${icons.sparkle}Prompt for your coding agent</p>
@@ -253,18 +253,19 @@ ${prompts.map(([, prompt], i) => `<p data-prompt="${i}">${escapeHtml(prompt)}</p
 </div>
 <h3>In your repository</h3>
 <ul class="options">
-<li>${icons.pencil}<p class="title">Push a change</p><p>Change the <code>headline</code> line in <code>server.js</code>, push, and reload this page. The release number goes up and the commit changes.</p></li>
+<li>${icons.pencil}<p class="title">Ship it again</p><p>Change the <code>headline</code> line in <code>server.js</code> to something more you, push, and reload this page. The release number goes up and the commit changes.</p></li>
 </ul>`;
 
-const notShipped = `<h1><span>${escapeHtml(headline)}</span><span class="status">Not on ngrok Ship yet.</span></h1>
-<p class="lead">This copy isn't running on ngrok Ship, so there is no deploy to show. Deploy it with Ship to see its release, commit, and replica here. <a class="more" href="${quickstartUrl}">Ship quickstart${icons.arrow}</a></p>`;
+// The headline claims a deploy, so this state doesn't show it.
+const notShipped = `<h1><span>You haven't shipped the thing.</span><span class="status">Yet.</span></h1>
+<p class="lead">This copy isn't running on ngrok Ship, so there's no deploy to show off. Deploy it with Ship, and this page fills in with its release, commit, and replica. <a class="more" href="${quickstartUrl}">Ship quickstart${icons.arrow}</a></p>`;
 
 const page = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(headline)}</title>
+<title>${onShip ? escapeHtml(headline) : "Not shipped yet"}</title>
 <style>${styles}</style>
 </head>
 <body>
