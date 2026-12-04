@@ -3,7 +3,10 @@
 A small web app to deploy with [ngrok Ship](https://ngrok.com/docs/ship/quickstart).
 Once deployed, its page shows the release, commit, and replica that Ship is running.
 
-To deploy it, follow the [Ship quickstart](https://ngrok.com/docs/ship/quickstart).
+## Deploy it
+
+1. On GitHub, select **Use this template**, then **Create a new repository**, and create the copy under your own account.
+2. Follow the [Ship quickstart](https://ngrok.com/docs/ship/quickstart) with your copy.
 
 ## What's in here
 
@@ -17,3 +20,7 @@ node server.js
 ```
 
 Then open `http://localhost:8080`. Outside Ship, the page has no deploy to show.
+
+## License
+
+[MIT](LICENSE)
